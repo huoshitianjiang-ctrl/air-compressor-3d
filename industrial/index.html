@@ -156,6 +156,65 @@ input{width:55vw}
 @media(max-width:460px){#tools{gap:3px}#tools button{font-size:12px;padding:7px 6px}}
 #diagram{touch-action:pan-y}#flow{touch-action:pan-y}
 button:focus-visible,select:focus-visible{outline:3px solid #f7a922;outline-offset:2px} @media(max-width:370px){#player{gap:4px} #player button{padding:7px 9px} #lesson strong{font-size:16px} #tools button{padding:6px 5px}}
+#diagram{background:radial-gradient(ellipse at 50% 42%,#28495e 0%,#143249 58%,#0b2234 100%);isolation:isolate;min-height:325px;overflow:hidden;touch-action:none;color:#eef9ff}
+#diagram:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#a7d6f30a 1px,transparent 1px),linear-gradient(#a7d6f30a 1px,transparent 1px);background-size:34px 34px}
+#diagram canvas{touch-action:none}
+#flow{cursor:grab;z-index:1}
+#legendRun,#rxTools,#rxFoot,#rxNote{position:absolute;z-index:2}
+#legendRun,#rxTools,#rxFoot{display:flex;align-items:center;gap:15px;font-size:14px}
+#legendRun{top:24px;left:2.6vw;pointer-events:none}
+#legendRun span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#legendRun i{display:inline-block;width:17px;height:5px;background:var(--color);border-radius:3px;box-shadow:0 0 9px var(--color)}
+#rxTools{right:2.4vw;top:15px;gap:7px}
+#rxTools button,#rxFoot button{border:1px solid #c8ebff45;background:#0f293dbd;color:#d4eaf6;font-size:14px;padding:7px 13px}
+#rxTools button[aria-pressed=true],#rxFoot button[aria-pressed=true]{background:#1a5667;color:#a1fff4;border-color:#59d5c0}
+#rxTools button:hover,#rxFoot button:hover{border-color:#fff}
+#rxFoot{bottom:13px;left:2.6vw;gap:11px;right:2.4vw}
+#rxFoot label{color:#ddf1fa;font-size:14px}
+#rxFoot input{width:135px;accent-color:#5ee6d0}
+#rxFoot output{font-size:13px}
+#rxNote{bottom:21px;right:2.4vw;pointer-events:none;color:#b9d4e3;font-size:13px}
+#rail button{display:flex;align-items:center;justify-content:center;gap:7px}
+#rail small{font:600 13px monospace;color:#658297}
+#rail .on small{color:#985609}
+#lesson{gap:12px 24px;padding:17px 2.6vw 20px}
+#lessonText{min-height:52px}
+#player button{padding:9px 11px}
+#play{background:#096f78}
+#inspect{border-color:#0d7c84;color:#006a72}
+#rxFoot #zoomPlus,#rxFoot #zoomLess{font-size:17px;padding:4px 10px}
+#lessonTitle{font-size:20px}
+#lessonText{max-width:100%}
+@media(max-width:1000px){#rxNote{display:none} #rail button{font-size:13px;gap:3px}#rail small{font-size:12px}}
+@media(max-width:760px){
+#diagram{min-height:335px}
+#legendRun{top:13px;left:0;right:0;justify-content:center;font-size:12px;gap:14px}
+#legendRun i{height:4px;width:12px}
+#rxTools{top:40px;left:0;right:0;justify-content:center}
+#rxTools button,#rxFoot button{font-size:12px;padding:6px 10px}
+#rxFoot{left:0;right:0;justify-content:center;gap:6px;bottom:11px}
+#rxFoot label{width:auto;gap:6px;font-size:12px}
+#rxFoot input{width:23vw;max-width:145px}
+#rxFoot output{font-size:12px;width:32px}
+#lesson{gap:9px;padding:12px 13px max(12px,env(safe-area-inset-bottom))}
+#lesson #lessonTitle{font-size:16px}
+#lesson #lessonText{min-height:63px;font-size:14px;line-height:1.49}
+#player button{padding:8px 12px}
+#rail button{gap:4px;font-size:12px}
+#rail small{font-size:10px}
+#rxFoot #zoomPlus,#rxFoot #zoomLess{padding:4px 9px}
+}
+@media(max-width:380px){#rail small{display:none}#player button{padding:7px}#rxFoot{gap:4px}#legendRun{gap:9px}}
+@media(max-height:700px) and (max-width:760px){#diagram{min-height:290px}#lesson{gap:6px}#lesson #lessonText{font-size:13px;min-height:56px}}
+@media(max-height:520px) and (min-width:620px){
+ .work #principleView{display:grid;grid-template-columns:minmax(0,1fr) 260px}#lesson{display:flex;flex-direction:column;gap:8px;padding:10px;overflow:auto}
+ #lesson #lessonTitle{font-size:15px}#lesson p{font-size:13px}#player{flex-wrap:wrap;gap:5px}#player button{font-size:12px;padding:6px 9px;flex:1 0 40%}#rail{flex-wrap:wrap}#rail button{flex:1 0 42%;font-size:12px;padding:6px}
+ #diagram{min-height:252px}#legendRun{display:none}#rxTools{top:6px;left:0;right:0;justify-content:center}#rxFoot{bottom:6px}#rxNote{display:none}
+}
+#diagram:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#0a21329c,transparent 11%,transparent 89%,#0a21329c)}
+#rxTools button,#rxFoot button{background:#0d263cf5}
+#legendRun,#rxFoot label,#rxNote{text-shadow:0 1px 4px #00121e,0 0 8px #00121e}
+@media(max-width:760px){#diagram:after{background:linear-gradient(#0a2439ed 0%,#0a2439bd 11%,transparent 23%,transparent 80%,#0a2439ed 100%)}}
 </style></head>
 <body><main>
 <header>
@@ -181,10 +240,38 @@ button:focus-visible,select:focus-visible{outline:3px solid #f7a922;outline-offs
 <nav><button id="prev" aria-label="上一个零件" title="上一个零件">←</button><select id="jump" aria-label="选择零件"></select><button id="next" aria-label="下一个零件" title="下一个零件">→</button></nav>
 </aside></div></div>
 <footer><select id="whole" aria-label="零件目录"><option value="">部件目录</option></select><button id="move">展开部件</button><label>拆解程度<input type="range" min="0" max="100" value="0"><output>0%</output></label><button id="save">导出 PNG</button><span>教学示意 · 非等比例</span></footer>
-<section id="principleView"><div id="diagram"><canvas id="flow"></canvas></div><div id="lesson">
+<section id="principleView"><div id="diagram"><canvas id="flow" aria-label="透明机罩内的传动与气流演示。拖动旋转，点选步骤查看。"></canvas>
+<div id="legendRun"><span><i style="--color:#1ac4ff"></i>进气及冷却后</span><span><i style="--color:#ff7934"></i>压缩热气</span><span><i style="--color:#22ddb0"></i>冷却水</span></div>
+<div id="rxTools"><button id="follow" aria-pressed="false">跟随气流</button><button id="names" aria-pressed="true">标注</button><button id="restartView">复位</button><button id="pace">1× 速度</button></div>
+<div id="rxFoot"><label>外壳透明度<input id="opacity" type="range" min="0" max="100" value="92"><output id="opVal">92%</output></label><button id="zoomLess" aria-label="缩小">−</button><button id="zoomPlus" aria-label="放大">＋</button><button id="wideView" aria-pressed="false">整站</button></div>
+<div id="rxNote">拖动旋转　·　流路与转速为教学示意</div></div><div id="lesson">
 <div><strong id="lessonTitle"></strong><p id="lessonText"></p></div>
 <div id="player"><button id="prior">上一步</button><button id="play">暂停</button><button id="after">下一步</button><button id="inspect">看部件</button></div>
 <div id="rail"></div></div></section></main>
+<style>
+#alternate{color:#e7f7ff;overflow:auto;height:100dvh;background:#102b40;padding:5vh max(16px,4vw);font-size:15px;text-align:center}
+#alternate h2{font-size:22px;justify-content:center}#alternate h2:before{background:#ffbe39}
+#alternate video{display:block;background:#0d2232;width:min(100%,1024px);margin:24px auto;border-radius:9px}
+#alternate a{color:#73daff}#alternate p{color:#c9e0eb;font-size:15px;margin:15px auto}
+</style>
+<div id="alternate" hidden><h2>无油空压机 · 运行演示</h2>
+<p>当前浏览器无法显示三维交互，已切换到视频。</p>
+<video controls playsinline muted loop preload="none" aria-label="离心式和螺杆式空压机透视动画"></video>
+<p>蓝色表示进气或冷却后的空气，橙色表示压缩热气，绿色表示冷却水。</p>
+<a href="air-demo.mp4">打开演示视频</a>
+</div>
+<script>
+function videoMode(){
+ const alt=document.getElementById('alternate')
+ if(!alt.hidden)return
+ document.querySelector('main').style.display='none'
+ alt.hidden=false
+ const v=alt.querySelector('video')
+ v.src='air-demo.mp4';v.play().catch(()=>{})
+}
+window.addEventListener('error',()=>{if(!window.viewerStarted)videoMode()})
+if(new URLSearchParams(location.search).get('view')==='video')videoMode()
+</script>
 
 <script>/*
 The MIT License
@@ -223,6 +310,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const T=THREE,V=(...a)=>new T.Vector3(...a), PI=Math.PI,tau=2*PI
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,6,-6,.1,120)
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+renderer.domElement.addEventListener('webglcontextlost',videoMode)
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const room=new T.Scene()
@@ -1012,6 +1100,260 @@ window.onkeydown=e=>{
  }
 }
 
+// 透视示教装配。沿用整机的世界坐标，零件布局为功能示意。
+const demoCam=new T.OrthographicCamera(-7,7,4,-4,.1,90)
+const rigs=new Map()
+const azAxis=V(0,1,0)
+const cyan=0x16bcff,heat=0xff7021,moss=0x20e0ad
+const flat=(color,opacity=1)=>new T.MeshBasicMaterial({color,transparent:opacity<1,opacity,depthWrite:opacity>=1,toneMapped:false})
+function cpTo(g,source,p,scale=1){
+ const c=source.clone(true)
+
+ c.visible=true;c.position.set(...p);c.scale.setScalar(scale);g.add(c);return c
+}
+// 为固定部件合并同种材料，旋转部件保留独立的局部坐标。
+function packRigid(obj){
+ obj.updateMatrixWorld(true)
+ const inv=obj.matrixWorld.clone().invert(),buf=new Map()
+ obj.traverse(m=>{
+  if(!m.isMesh||m.material.transparent||m.material.map||Array.isArray(m.material)||m.material.wireframe)return
+  if(!buf.has(m.material))buf.set(m.material,[])
+  buf.get(m.material).push(m)
+ })
+ for(const [mat,v] of buf){
+  if(v.length<2)continue
+  let nv=0,ni=0
+  for(let m of v){nv+=m.geometry.attributes.position.count;ni+=m.geometry.index?.count||m.geometry.attributes.position.count}
+  const pos=new Float32Array(nv*3),norm=new Float32Array(nv*3),indices=nv>65535?new Uint32Array(ni):new Uint16Array(ni)
+  let at=0,ii=0
+  for(const m of v){
+   const b=m.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld))
+   let n=b.attributes.position.count
+   pos.set(b.attributes.position.array,at*3);norm.set(b.attributes.normal.array,at*3)
+   if(b.index)for(let i of b.index.array)indices[ii++]=at+i
+   else for(let i=0;i<n;i++)indices[ii++]=at+i
+   at+=n;m.removeFromParent();b.dispose()
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(norm,3));geo.setIndex(new T.BufferAttribute(indices,1))
+  obj.add(new T.Mesh(geo,mat))
+ }
+ return obj
+}
+function mechanicalDemo(zr){
+ const s=new T.Scene(),staticSet=group(s),cover=group(s),fx=group(s)
+ s.environment=scene.environment
+ const key=new T.DirectionalLight(0xfff9ee,2.12);key.position.set(-5,8,6);s.add(key)
+ const fill=new T.DirectionalLight(0x96d7ff,1.65);fill.position.set(6,4,-3);s.add(fill,new T.HemisphereLight(0xdff3ff,0x7390b0,1.24))
+ const anchored=[],routes=[],spin=[],tags=[],jet=[],mats=[]
+ cpTo(staticSet,skid,[0,0,0])
+ const rails=flat(0x95dafa,.53),trim=flat(0x88cdfb,.195)
+ mats.push([rails,.53],[trim,.195])
+ const frame=cpTo(cover,shell,[0,0,0])
+ frame.traverse(m=>{
+  if(!m.isMesh)return
+
+  if(m.material.map){
+   const a=m.material.clone();a.transparent=true;a.depthWrite=false;a.opacity=.095;mats.push([a,.095]);m.material=a
+  }else if(m.geometry.type==='BoxGeometry')m.material=trim
+  else if(m.geometry.type==='ExtrudeGeometry'){
+   const panelMat=m.material.clone();panelMat.transparent=true;panelMat.depthWrite=false;panelMat.opacity=.057
+   mats.push([panelMat,.057]);m.material=panelMat
+  }
+  else m.visible=false
+  m.renderOrder=8
+ })
+ const ctrl=cpTo(cover,display,display.userData.p.toArray())
+ ctrl.traverse(m=>{if(!m.isMesh)return;const a=m.material.clone();a.transparent=true;a.depthWrite=false;let val=a.map?.24:.065;a.opacity=val;mats.push([a,val]);m.material=a;m.renderOrder=8})
+ const border=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(6.62,3.56,3.71)),new T.LineBasicMaterial({color:0x89ccf0,transparent:true,opacity:.75,depthWrite:false}))
+ border.position.set(0,2.26,0);border.renderOrder=9;cover.add(border);mats.push([border.material,.75])
+ for(let x of [-3.28,3.28])for(let z of [-1.825,1.825])box(cover,rails,[x,2.22,z],.032,3.56,.033).renderOrder=9
+ for(let j=-2;j<=1;j++)box(cover,trim,[j*1.285+.6425,2.225,1.853],.012,3.45,.01).renderOrder=9
+ for(let z of [-1.847,1.847])box(cover,rails,[0,3.965,z],6.64,.031,.022).renderOrder=9
+ const external=group(s)
+ const plumbing=cpTo(external,out,out.userData.p.toArray())
+ const coolant=cpTo(external,water,water.userData.p.toArray())
+ const cabinet=cpTo(external,power,power.userData.p.toArray())
+ // 出口筒体和管道采用局部透视材质。
+ const pipeGlass=flat(0x448cc9,.2),vesselGlass=flat(0x50658f,.27)
+ plumbing.traverse(m=>{
+  if(!m.isMesh)return
+  if(m.geometry.type==='TubeGeometry'&&m.material===navy){m.material=pipeGlass;m.renderOrder=5}
+  if(m.material===char&&m.geometry.parameters.height>2){m.material=vesselGlass;m.renderOrder=5}
+ })
+ for(let side of [-1,1])cyl(plumbing,trim,[side*.406,1.73,0],.009,2.55,'y',8)
+ for(let x of [-2.93,0,2.9])box(staticSet,iron,[x,1.94,-1.35],.097,2.99,.09)
+ for(let y of [.6,1.93,3.35])box(staticSet,dark,[0,y,-1.37],6.01,.085,.115)
+ const wall=flat(0x32536d,.27)
+ box(staticSet,wall,[0,2.19,-1.57],6.35,3.35,.02)
+ const count=zr?2:3
+ const xs=zr?[-1.52,1.08]:[-1.985,-.257,1.471]
+ const yRotor=2.33,yCool=1.106,zCool=.858
+ const port=zr?.566:.43
+ const sizes=zr?[.67,.604]:[.555,.504,.461]
+ 
+ const inlets=[],exits=[]
+ function target(i,p,label,offset,ref,scale=1){
+  anchored[i]=V(...p);tags[i]={label,offset,ref,scale}
+ }
+ function trace(pts,color,index,rad=.067,opts={}){
+  const c=new T.CatmullRomCurve3(pts.map(p=>V(...p)))
+  c.arcLengthDivisions=180
+  const length=c.getLength()
+  const intensity=opts.water?.5:1
+  const a=flat(color,.77*intensity),b=flat(color,.17*intensity)
+  if(!opts.pass){
+   let skin=mesh(fx,new T.TubeGeometry(c,Math.max(24,pts.length*5),rad*1.45,12,false),b,[0,0,0])
+   skin.renderOrder=1
+   let line=mesh(fx,new T.TubeGeometry(c,Math.max(24,pts.length*5),rad*.64,10,false),a,[0,0,0])
+   line.renderOrder=2
+  }
+  const n=Math.max(2,Math.round(length/(opts.water?.49:.36)))
+  const particles=new T.InstancedMesh(new T.ConeGeometry(rad*1.05,rad*2.42,9),flat(opts.water?0x8dffdf:color===heat?0xfff5bd:0xe4fbff),n)
+  particles.renderOrder=4;particles.frustumCulled=false
+  fx.add(particles)
+  const sample=new Array(Math.ceil(length*100)+24)
+  const dummy=new T.Object3D()
+  for(let j=0;j<sample.length;j++){
+   const t=j/(sample.length-1)
+   dummy.position.copy(c.getPointAt(t));dummy.quaternion.setFromUnitVectors(azAxis,c.getTangentAt(t))
+   dummy.updateMatrix();sample[j]=dummy.matrix.clone()
+  }
+  routes.push({particles,n,sample,length,a,b,index,opts})
+ }
+ function rotary(parent,object,axis,speed){
+  parent.add(object);packRigid(object);spin.push([object,axis,speed]);return object
+ }
+ // 过滤器与入口气流
+ const ix=zr?-2.46:-2.65
+ cpTo(staticSet,intake,[ix,3.356,.105],.517)
+ target(0,[ix,3.5,.21],'进气过滤',[-.16,1.03],intake,1.3)
+
+ for(let j=-1;j<=1;j++){
+  let x=ix+j*.318
+  trace([[x,4.54,.105],[x,4.064,.105],[x,3.646,.105]],cyan,0,.051)
+ }
+ // 驱动轴与传动副
+ if(!zr){
+  const pin=.271,ringR=.705,sep=.864
+  const lift=Math.sqrt((pin+ringR)**2-sep**2)
+  const cy=yRotor+lift
+  let driveX=xs[2]+sep
+  const motor=cpTo(staticSet,drive,[driveX,cy,-.917],.48);motor.rotation.y=PI/2
+  const ratio=26/10
+  for(let [i,x] of xs.entries()){
+   let primary=cog(s,x+sep,cy,ringR,26,i===2?brass:steel)
+   primary.position.z=-.018
+   let small=cog(s,x,yRotor,pin,10,brass)
+   small.position.z=-.018
+   const alpha=Math.atan2(lift,sep)
+   primary.rotation.z=alpha-PI/26;small.rotation.z=alpha
+   for(let j=0;j<5;j++){
+    let th=j*tau/5
+    cyl(primary,edge,[.35*Math.cos(th),.35*Math.sin(th),.179],.074,.028,'z',20)
+   }
+   rotary(s,primary,'z',-.874);rotary(s,small,'z',.874*ratio)
+   cyl(staticSet,steel,[x,yRotor,.433],.097,1.21,'z')
+   cyl(staticSet,iron,[x+sep,cy,-.61],.108,1.14,'z')
+  }
+ }else{
+  let m=cpTo(staticSet,drive,[2.374,2.531,-.676],.54);m.rotation.y=PI/2
+  let powerGear=cog(s,2.374,2.531,.604,24,steel);powerGear.position.z=.265
+  rotary(s,powerGear,'z',-.75)
+  let follower=cog(s,1.512,2.531,.254,10,brass);follower.position.z=.265;follower.rotation.z=PI/10;rotary(s,follower,'z',1.8)
+  cyl(staticSet,steel,[2.374,2.531,-.144],.139,.844,'z')
+ }
+ const tagY=zr?3.76:3.845
+ for(let i=0;i<count;i++){
+  const x=xs[i],r=sizes[i],idx=1+i*2
+  const last=i===count-1
+  if(!zr){
+   const hub=group(staticSet,[x,yRotor,.857])
+   cyl(hub,iron,[0,0,-.092],r*1.24,.298,'z')
+   ring(hub,navy,[0,0,.116],r*1.248,r*1.016,.251,'z')
+   ring(hub,steel,[0,0,.253],r*1.233,r*1.09,.047,'z')
+   around(12,(u,v)=>cyl(hub,dark,[u*r*1.158,v*r*1.158,.283],.021,.019,'z',6))
+   const imp=wheel(s,r);imp.position.set(x,yRotor,.99)
+   const blade=imp.children[2].material
+   imp.children.slice(2,-1).forEach(m=>m.material=blade)
+   let marker=box(imp,gold,[.73*r,-.23*r,.178*r],r*.215,r*.054,r*.046)
+   marker.rotation.z=-.688
+   rotary(s,imp,'z',.874*2.6)
+   // 从轴向入口转为径向流动，叶轮周边的热端进入换热器。
+   jet.push({x,y:yRotor,z:1.251,r,idx})
+   inlets.push([x,yRotor,1.239])
+   exits.push([x-r*.92,yRotor-r*.602,1.014])
+   target(idx,[x+.09,yRotor+r*.74,1.137],lesson[idx][0],[.071,tagY-yRotor-r*.74],stage,1.43)
+  }else{
+   const rotorScale= i===0?.653:.58
+   const shellWidth=rotorScale*2.29
+   for(let [j,source] of worms.entries()){
+    let rotor=cpTo(s,source,[x,yRotor+(j===0?1:-1)*.427*rotorScale,.817],rotorScale)
+    rotor.rotation.x=0
+    rotary(s,rotor,'x',j===0?1.81:-1.81)
+   }
+   for(let sign of [-1,1]){
+    let endX=x+sign*(shellWidth/2+.053)
+    panel(staticSet,iron,[endX,yRotor,.819],.116,rotorScale*1.964,.641,.048)
+    for(let v of [-1,1])cyl(staticSet,brass,[endX+sign*.069,yRotor+v*.427*rotorScale,.817],.093,.122,'x',16)
+   }
+   inlets.push([x-shellWidth*.427,yRotor+.336,1.141])
+   exits.push([x+shellWidth*.4,yRotor-.351,1.12])
+   for(let j=-1;j<=1;j+=2)trace([[x-.405*shellWidth,yRotor+.235*j,1.135],[x,yRotor,1.13],[x+.41*shellWidth,yRotor-.246*j,1.135]],j===1?cyan:heat,idx,.043,{pass:true})
+   target(idx,[x,yRotor+.287,1.062],lesson[idx][0],[0,1.021],stage,1.45)
+  }
+  const hx=zr?.78:.546
+  cpTo(staticSet,last?finalCool:cooler,[x,yCool,zCool],hx)
+  for(let u of [-1,1]){
+   box(staticSet,iron,[x+u*.49,yCool/2+.158,zCool],.104,.57,.227)
+   box(staticSet,steel,[x+u*.49,.517,zCool],.243,.092,.326)
+  }
+  target(idx+1,[x,yCool,zCool+.413*hx],lesson[idx+1][0],[-.04,-1.11],last?finalCool:cooler,1.4)
+  // 每段的热端和冷端以相连的流向标记通过换热器。
+  let from=exits[i],hxY=yCool+.564*hx
+  const entrance=x+(zr?1:-1)*port
+  const xout=x+(zr?-1:1)*port
+  let edgeZ=zCool+hx*.5
+  trace([from,[from[0],from[1]-.162,from[2]],[entrance,hxY+.15,zCool],[entrance,hxY,zCool],[entrance,yCool+.045,edgeZ],[entrance*.85+x*.15,yCool,edgeZ],[x,yCool,edgeZ]],heat,idx,.073)
+  let segment=[[x,yCool,edgeZ],[xout*.87+x*.13,yCool,edgeZ],[xout,yCool+.06,edgeZ],[xout,hxY,zCool]]
+  if(zr){
+   // 螺杆排气侧与换热入口在右端，冷却后的空气从左端上跨。
+   segment=[[x,yCool,edgeZ],[xout*.89+x*.11,yCool,edgeZ],[xout,yCool+.09,edgeZ],[xout,hxY,zCool]]
+  }
+  if(!last){
+   if(!zr)segment.push([xout,hxY+.197,zCool],[x+.716,1.788,1.187],[x+.827,1.988,1.508],[x+1.047,yRotor,1.684],[xs[i+1]-.183,yRotor,1.706],[xs[i+1],yRotor,1.622],[xs[i+1],yRotor,1.239])
+   else segment.push([xout,1.688,1.315],[xout+.14,1.733,1.566],[x+.899,1.733,1.566],[x+1.347,1.84,1.566],[x+1.498,2.52,1.59],[xs[i+1]-.646,2.688,1.571],[xs[i+1]-.569,2.665,1.141])
+   trace(segment,cyan,idx+1,.069)
+  }else{
+   const ox=zr?xout:x+.803
+   segment.push([xout,hxY+.144,1.091],[ox,1.479,1.451],[ox+.169,.974,1.484],[ox+.113,.713,1.476],[ox-.217,.664,1.476],[-2.809,.664,1.476],[-3.038,.806,1.288],[-3.089,1.188,1.026],[-3.23,1.294,.953])
+   trace(segment,cyan,idx+1,.069)
+  }
+ }
+ let end=inlets[0]
+ trace([[ix,3.066,.105],[ix,2.96,.527],[ix,2.95,1.578],[ix+.076,end[1]+.232,1.704],[end[0]-.164,end[1]+.016,1.706],[end[0],end[1],1.603],end],cyan,0,.07)
+ // 端板出口、现场立式筒体和厂区排气管。
+ const k=lesson.length-1
+ const pipeCoords=arr=>arr.map(([x,y,z])=>[x-4.655,y,z+.605])
+ trace(pipeCoords([[1.428,1.294,.348],[1.075,1.294,.348],[.895,1.39,.329],[.843,1.65,.295],[.843,2.37,.106],[.79,2.619,.033],[.586,2.714,0],[.31,2.714,0],[.081,2.653,0],[0,2.43,0],[0,1.262,0],[0,.891,0],[-.1,.768,0],[-.27,.763,0],[-.704,.763,0],[-.907,.829,0],[-.973,1.128,0],[-.973,3.044,0],[-1.029,3.35,0],[-1.263,3.422,0],[-1.61,3.422,0],[-1.959,3.422,0]]),cyan,k,.081)
+ target(k,[-5.62,3.14,.605],'管网供气',[.046,.89],out,1.2)
+ // 冷却水在后排独立管路分配与回流
+ for(let j of [-1,1]){
+  let v=-3.859+j*.176,z=-.986+j*.429,yy=j===-1?.99:.649
+  let path=[[v,4.87,z],[v,1.42,z],[v+.06,1.17,z],[v+.23,1.102,z],[-3.044,1.104,z],[-2.75,yy,z],[xs.at(-1)+.16,yy,z]]
+  trace(j===1?path.reverse():path,moss,-1,.05,{water:true})
+ }
+ coolant.traverse(m=>{if(m.geometry?.type==='TubeGeometry')m.material=flat(0x197865,.33)})
+ for(let x of xs)trace([[x-.16,.99,-1.415],[x-.16,1.028,.307],[x-.145,1.148,.574],[x+.152,1.148,.574],[x+.16,.671,.301],[x+.16,.649,-.557]],moss,-1,.042,{water:true})
+ // 分层高亮，位置标记随视角一起转动
+ const radial=new T.InstancedMesh(new T.SphereGeometry(.025,7,5),flat(0xb8f7ff),Math.max(1,jet.length*9))
+ radial.visible=!zr;radial.frustumCulled=false;fx.add(radial)
+ const spot=flat(0xffc05e,.84)
+ let halo=mesh(fx,new T.TorusGeometry(1,.018,6,64),spot,[0,0,0]);halo.renderOrder=7
+ packRigid(staticSet);packRigid(plumbing);packRigid(coolant);packRigid(cabinet)
+ return {s,anchored,tags,spin,routes,jet,radial,halo,mats,cover,ctrl,external,cabinet}
+}
+
 function syncBar(){
  $('#outer').classList.toggle('on',!learning&&f<.5)
  $('#inner').classList.toggle('on',!learning&&f>=.5)
@@ -1020,7 +1362,7 @@ function syncBar(){
  $('#sub').textContent=f<.5?'按照片重建外观 · 具体型号未核实':(isScrew?'ZR 两级螺杆':'ZH 三级离心')+'示例 · 功能分组，不代表实机布置'
 }
 function modelView(t){
- learning=false;document.body.classList.remove('work');state={...home};hot=null;mark();resize();travel(t);syncBar()
+ if(learning)unmountDemo(); learning=false;document.body.classList.remove('work');state={...home};hot=null;mark();resize();travel(t);syncBar()
 }
 $('#outer').onclick=()=>modelView(0)
 $('#inner').onclick=()=>modelView(1)
@@ -1055,167 +1397,6 @@ function buildLesson(){
  rows.push(['管网供气','压缩空气送出',4,'冷却、分离后的压缩空气从出气管送往下游，按用气要求再过滤或干燥。外部筒体的具体功能需核对铭牌。','out',s?2:3])
  return rows
 }
-function startLesson(){
- stop();hot=null;mark();learning=true;document.body.classList.add('work');syncBar()
- lesson=buildLesson();stepIndex=0;playing=!reduce.matches;progress=0;tick=0
- $('#rail').replaceChildren()
- lesson.forEach((row,i)=>{
-  let btn=document.createElement('button');btn.innerHTML=row[0]+'<b></b>'
-  btn.onclick=()=>jumpTo(i);$('#rail').append(btn)
- })
- setStep();run()
-}
-function setStep(){
- let row=lesson[stepIndex]
- $('#lessonTitle').textContent=(stepIndex+1)+' / '+lesson.length+'　'+row[0]+'　·　'+row[1]
- $('#lessonText').textContent=row[3]
- $('#play').textContent=playing?'暂停':'播放'
- Array.from($('#rail').children).forEach((el,i)=>{el.classList.toggle('on',stepIndex===i);el.firstElementChild.style.width='0%'})
-}
-function jumpTo(n){stepIndex=(n+lesson.length)%lesson.length;playing=false;progress=0;setStep();run()}
-function run(){
- cancelAnimationFrame(frameHandle);lastStamp=performance.now();drawProcess()
- if(playing)frameHandle=requestAnimationFrame(playFrame)
-}
-function playFrame(now){
- if(!learning||picked||!playing)return
- const dt=clamp((now-lastStamp)/1000,0,.095);lastStamp=now
- progress+=dt/5.8;tick+=dt
- if(progress>=1){stepIndex=(stepIndex+1)%lesson.length;progress=0;setStep()}
- drawProcess();frameHandle=requestAnimationFrame(playFrame)
-}
-$('#how').onclick=startLesson
-$('#play').onclick=()=>{playing=!playing;setStep();run()}
-$('#prior').onclick=()=>jumpTo(stepIndex-1)
-$('#after').onclick=()=>jumpTo(stepIndex+1)
-$('#inspect').onclick=()=>{
- hadPlay=playing;playing=false
- document.body.classList.remove('work');resize()
- select(parts[lesson[stepIndex][2]-1])
-}
-function resumeLesson(){document.body.classList.add('work');playing=hadPlay;setStep();run()}
-new ResizeObserver(()=>{if(learning&&!picked)drawProcess()}).observe($('#diagram'))
-flow.onclick=e=>{
- const rect=flow.getBoundingClientRect()
- let n=hits.findIndex(([x,y,rx,ry])=>Math.abs(e.clientX-rect.left-x)<rx&&Math.abs(e.clientY-rect.top-y)<ry)
- if(n>=0)jumpTo(n)
-}
-function drawProcess(){
- const c=pen,w=flow.clientWidth,h=flow.clientHeight,k=Math.min(2,devicePixelRatio)
- if(!w||!h)return
- if(flow.width!==Math.round(w*k)||flow.height!==Math.round(h*k)){flow.width=Math.round(w*k);flow.height=Math.round(h*k)}
- c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h)
- let mobile=w<680,cols=mobile?2:lesson.length/2,rows=lesson.length/cols
- let pad=mobile?11:w*.049,top=mobile?41:78,bottom=mobile?8:20
- let dx=(w-pad*2)/cols,dy=(h-top-bottom)/rows,unit=Math.min(dx/(mobile?3.15:3.6),dy/(mobile?3.33:3.66),92)
- const ink='#14374d',faint='#4b687b',cold='#1486ce',hotAir='#ed6e22',aqua='#089987',gold='#f6bb36'
- function label(v,x,y,size,color=ink,weight=600,align='center'){
-  c.fillStyle=color;c.font=weight+' '+size+'px '+font;c.textAlign=align;c.textBaseline='middle';c.fillText(v,x,y)
- }
- function line(x,y,X,Y,color,t){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=t;c.stroke()}
- function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()}
- function rect(x,y,w,h,r,color){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()}
- function grad(x,y,X,Y,colors){let g=c.createLinearGradient(x,y,X,Y);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
- function metalBand(y0,y1){return grad(0,y0,0,y1,['#56778c','#d9e7ee','#89acbe','#2f536a'])}
- if(!mobile){
- label(isScrew?'两级无油螺杆压缩示例':'三级无油离心压缩示例',pad,32,23,ink,700,'left')
- label('示意流程  /  点选节点分步查看，色彩表示温度趋势',pad,62,14,faint,500,'left')
- }else label('气路示意',14,20,13,ink,700,'left')
- for(let i=0;i<3;i++){
-  let x=w-pad-(3-i)*(mobile?82:115)+6
-  dot(x,mobile?20:42,mobile?4:6,[cold,hotAir,aqua][i])
-  label(['低温空气','压缩升温','冷却水'][i],x+10,mobile?20:42,mobile?11:14,faint,550,'left')
- }
- let pts=lesson.map((s,i)=>{
-  let row=Math.floor(i/cols),col=row%2?cols-1-i%cols:i%cols
-  return [pad+dx*(.5+col),top+dy*(row+.5)-unit*.24]
- })
- hits=pts.map(([x,y])=>[x,y+unit*.19,dx*.455,dy*.48])
- for(let i=1;i<pts.length;i++){
-  let [x,y]=pts[i-1],[X,Y]=pts[i],color=['screw','rotor'].includes(lesson[i-1][4])?hotAir:cold
-  if(x===X){let sign=x>w/2?1:-1,xx=x+sign*dx*.415
-   let v1=[x,y],v2=[xx,y],v3=[xx,Y],v4=[X,Y]
-   pipe(v1,v2,color);pipe(v2,v3,color);pipe(v3,v4,color)
-  }else pipe([x,y],[X,Y],color)
- }
- function pipe([x,y],[X,Y],color){
-  let width=Math.max(7,unit*.22)
-  c.lineCap='round';line(x,y,X,Y,'#c7d9e3',width+4);line(x,y,X,Y,'white',width);line(x,y,X,Y,color+'6f',width*.75)
-  let count=Math.ceil(Math.hypot(x-X,y-Y)/(mobile?23:38))
-  for(let j=0;j<count;j++){
-   const t=(j+(tick*1.4)%1)/count
-   dot(mix(x,X,t),mix(y,Y,t),Math.max(2,width*.227),color)
-  }
-  c.save();c.translate((x+X)/2,(y+Y)/2);c.rotate(Math.atan2(Y-y,X-x));let r=mobile?5:8
-  line(-r*.6,-r,r*.52,0,ink,2.5);line(-r*.6,r,r*.52,0,ink,2.5);c.restore()
- }
- pts.forEach(([x,y],i)=>{
-  let row=lesson[i],type=row[4],active=i===stepIndex
-  let radius=unit*(active?1.035:.928)
-  if(active){
-   c.beginPath();c.arc(x,y,radius+3,0,tau);c.lineWidth=mobile?2.6:4;c.strokeStyle='#eea51c';c.stroke()
-  }
-  dot(x,y,radius,'#c4d8e1')
-  dot(x,y,radius-1.4,active?'#fff8e6':'#fff')
-  c.save();c.translate(x,y);c.scale(unit/60,unit/60);if(Math.floor(i/cols)%2 && type!=="rotor")c.scale(-1,1)
-  if(type==='rotor'){
-   dot(0,0,48,ink);dot(0,0,45,'#51849c');dot(0,0,41,'#0f405a')
-   c.save();c.rotate(-tick*(row[5]*.45+1.6))
-   for(let j=0;j<12;j++){
-    c.rotate(tau/12);c.beginPath();c.moveTo(7,0);c.quadraticCurveTo(25,0,35,20);c.quadraticCurveTo(25,8,6,5)
-    c.fillStyle=grad(5,0,39,14,['#f6fdff','#b0d6e4','#628eaa']);c.fill()
-   }
-   c.restore()
-   dot(0,0,12,metalBand(-12,12));dot(0,0,6,ink)
-   for(let j=0;j<5;j++){
-    let t=(tick*.87+j*.37)%1,theta=j*1.26-1.6*t
-    dot(Math.cos(theta)*t*46,Math.sin(theta)*t*46,3.6,t>.53?hotAir:'#60dbff')
-   }
-  }else if(type==='screw'){
-   rect(-49,-29,98,58,9,ink)
-   for(let s of [-1,1]){
-    c.save();c.translate(0,s*14)
-    rect(-45,-12,90,24,5,metalBand(-12,12))
-    c.beginPath();c.rect(-45,-12,90,24);c.clip()
-    for(let j=-4;j<=4;j++){
-      let u=j*19+(tick*24)%19
-      line(u-7*s,-13,u+7*s,13,s>0?'#a86a24':'#345c76',8)
-      line(u-4*s,-13,u+10*s,13,s>0?'#f8ce71':'#d6f4ff',3)
-    }
-    c.restore()
-   }
-  }else if(type==='cool'){
-   rect(-48,-26,96,52,12,ink);rect(-44,-22,88,44,9,'#e7f7fc')
-   for(let j=-1;j<=1;j++){
-    line(-37,j*13,37,j*13,grad(-35,0,35,0,[hotAir,'#fac162',cold]),7)
-    for(let n=0;n<3;n++)dot(-35+70*((n+tick*.83)%3/3),j*13,2.1,'#fff')
-   }
-   for(let x of [-24,0,24]){
-    line(x,33,x,-34,aqua,5)
-    dot(x,33-(tick*38+(x+25)*.7)%66,2.6,'#c9fff3')
-    line(x,-37,x-5,-30,aqua,3);line(x,-37,x+5,-30,aqua,3)
-   }
-   if(row[0]==='后冷却')dot(36,27+13*(tick%1),3.8,cold)
-  }else if(type==='filter'){
-   rect(-23,-36,46,72,7,ink);rect(-17,-31,34,62,4,'#eef3f6')
-   for(let j=-2;j<=2;j++)line(6*j,-27,j*6,27,'#91afbe',3.5)
-   for(let j=0;j<9;j++){
-    const a=(tick*.88+j/9)%1
-    dot(-46+91*a,(j%3-1)*13,2.9,cold)
-    if(j%2===0)dot(-47+22*a,(j%3-1)*12+5,2.1,'#ab733d')
-   }
-  }else{
-   rect(-43,-13,86,26,6,metalBand(-13,13))
-   for(let x of [-25,25])rect(x-4,-22,8,44,2,ink)
-   line(-40,0,41,0,cold,7)
-   for(let j=0;j<4;j++)dot(-40+80*((j+tick*1.77)%4)/4,0,2.65,'white')
-  }
-  c.restore()
-  let fs=mobile?12:clamp(unit*.252,14,18)
-  label(String(i+1).padStart(2,'0')+'  '+row[0],x,y+unit+fs*.99,fs,active?'#995200':ink,700)
- })
- $('#rail').children[stepIndex].firstElementChild.style.width=(progress*100)+'%'
-}
 let spinMode=false,spinClock=0
 $('#spin').onclick=()=>{
  spinMode=!spinMode;spinClock=performance.now();$('#spin').textContent=spinMode?'暂停旋转':'演示旋转';update()
@@ -1231,5 +1412,302 @@ function spinParts(){
  }
  update()
 }
+// 三维运行视图与整机共用一个 WebGL 上下文。只有标注绘在前景画布上。
+const diagram=$('#diagram'),touchRun=new Map()
+let rig=null,rate=1,namesOn=true,wide=false,following=false,frameDirty=true,shown=false
+let flyCam=null,runView,dragRun,lastPointer,wasDragged=false,panelTime=0
+const runCam=()=>({yaw:-.274,pitch:.154,zoom:1,target:V(-1.33,2.17,.28),dx:0,dy:0})
+function mountDemo(){
+ document.body.classList.add('work');diagram.prepend(back)
+ shown=true;frameDirty=true
+}
+function unmountDemo(){
+ shown=false;cancelAnimationFrame(frameHandle);touchRun.clear();front.before(back)
+ document.body.classList.remove('work')
+}
+function startLesson(){
+ stop();hover(null);mark()
+ learning=true;syncBar()
+ lesson=buildLesson()
+ if(!rigs.has(isScrew))rigs.set(isScrew,mechanicalDemo(isScrew))
+ rig=rigs.get(isScrew);mountDemo()
+ stepIndex=0;playing=!reduce.matches;progress=0;tick=0
+ $('#rail').replaceChildren()
+ lesson.forEach((row,i)=>{
+  let btn=document.createElement('button');btn.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+row[0]+'<b></b>'
+  btn.onclick=()=>jumpTo(i);$('#rail').append(btn)
+ })
+ runView=runCam();wide=false;following=false;flyCam=null
+ applyGlass();setStep();run()
+}
+function applyGlass(){
+ let v=+$('#opacity').value
+ $('#opVal').textContent=v+'%'
+ if(!rig)return
+ rig.cover.visible=v!==100
+ for(let [m,base] of rig.mats){
+  m.opacity=v>=92?base*(100-v)/8:base+(1-base)*((92-v)/92)**1.33
+ }
+ frameDirty=true
+}
+$('#opacity').oninput=applyGlass
+function buttons(){
+ $('#names').setAttribute('aria-pressed',namesOn)
+ $('#follow').setAttribute('aria-pressed',following)
+ $('#wideView').setAttribute('aria-pressed',wide)
+ $('#play').textContent=playing?'暂停':'播放'
+}
+function setStep(){
+ const row=lesson[stepIndex]
+ $('#lessonTitle').textContent=(stepIndex+1)+' / '+lesson.length+'　'+row[0]+'　·　'+row[1]
+ $('#lessonText').textContent=row[3]
+ $('#rail').querySelectorAll('button').forEach((el,i)=>{
+  el.classList.toggle('on',stepIndex===i);el.setAttribute('aria-current',i===stepIndex?'step':'false')
+  el.firstElementChild.nextElementSibling.style.width='0%'
+ })
+ buttons()
+ if(following)framePart()
+ frameDirty=true
+}
+function jumpTo(n){stepIndex=(n+lesson.length)%lesson.length;progress=0;setStep()}
+function tweenView(dst){
+ flyCam={from:runView,to:dst,start:performance.now(),duration:reduce.matches?1:720}
+ frameDirty=true
+}
+function framePart(){
+ const dst=runCam()
+ dst.target.copy(rig.anchored[stepIndex])
+ const isOut=stepIndex===lesson.length-1
+ dst.target.y+=stepIndex===0?-.28:isOut?-1.14:-.19
+ if(isOut)dst.target.x+=.94
+ dst.zoom=(isOut?1.55:1.97)*(diagram.clientWidth<700?1.24:1)
+ dst.pitch=.22
+ tweenView(dst)
+}
+function cancelFly(){following=false;flyCam=null;wide=false;buttons()}
+function updateCam(now){
+ if(!flyCam)return
+ let {from,to,start,duration}=flyCam
+ let f=smooth(clamp((now-start)/duration,0,1))
+ runView={target:from.target.clone().lerp(to.target,f)}
+ for(let p of ['yaw','pitch','zoom','dx','dy'])runView[p]=mix(from[p],to[p],f)
+ if(f===1)flyCam=null
+}
+function run(){
+ cancelAnimationFrame(frameHandle);lastStamp=performance.now();frameDirty=true
+ frameHandle=requestAnimationFrame(playFrame)
+}
+function playFrame(now){
+ if(!learning||!shown||picked)return
+ let dt=clamp((now-lastStamp)/1000,0,.12)
+ if(frameDirty||flyCam||playing&&dt>=.024){
+  lastStamp=now
+  if(playing){
+   tick+=dt*rate;progress+=dt*rate/6.6
+   if(progress>=1){stepIndex=(stepIndex+1)%lesson.length;progress=0;setStep()}
+  }
+  updateCam(now);drawProcess();frameDirty=false
+ }
+ frameHandle=requestAnimationFrame(playFrame)
+}
+function showForStep(){
+ hadPlay=playing;playing=false;unmountDemo();resize()
+ select(parts[lesson[stepIndex][2]-1])
+}
+function resumeLesson(){mountDemo();playing=hadPlay;buttons();run()}
+$('#how').onclick=startLesson
+$('#play').onclick=()=>{playing=!playing;lastStamp=performance.now();buttons();frameDirty=true}
+$('#prior').onclick=()=>jumpTo(stepIndex-1)
+$('#after').onclick=()=>jumpTo(stepIndex+1)
+$('#inspect').onclick=showForStep
+$('#names').onclick=()=>{namesOn=!namesOn;buttons();frameDirty=true}
+$('#pace').onclick=()=>{rate=rate===1?.5:rate===.5?2:1;$('#pace').textContent=rate+'× 速度'}
+$('#restartView').onclick=()=>{cancelFly();tweenView(runCam())}
+$('#wideView').onclick=()=>{
+ wide=!wide;following=false;buttons()
+ let d=runCam()
+ if(wide){d.target.x=.075;d.zoom=.763;d.pitch=.23;d.yaw=-.49}
+ tweenView(d)
+}
+$('#follow').onclick=()=>{
+ following=!following;wide=false;buttons()
+ if(following)framePart();else tweenView(runCam())
+}
+function runZoom(scale){
+ cancelFly();runView.zoom=clamp(runView.zoom*scale,.52,4.8);frameDirty=true
+}
+$('#zoomLess').onclick=()=>runZoom(.8)
+$('#zoomPlus').onclick=()=>runZoom(1.25)
+flow.oncontextmenu=e=>e.preventDefault()
+flow.onwheel=e=>{e.preventDefault();runZoom(Math.exp(-clamp(e.deltaY,-110,110)*.0023))}
+function separation(){let [a,b]=touchRun.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+flow.onpointerdown=e=>{
+ flow.setPointerCapture(e.pointerId)
+ const {clientX:x,clientY:y}=e
+ if(!touchRun.size){wasDragged=false;lastPointer=[x,y];dragRun=e.shiftKey||e.button===2}else wasDragged=true
+ touchRun.set(e.pointerId,{x,y});flow.style.cursor='grabbing'
+}
+function flowHit(e){
+ let rect=flow.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
+ return hits.findIndex(h=>h&&Math.abs(h.x-x)<=h.r&&Math.abs(h.y-y)<=h.h)
+}
+flow.onpointermove=e=>{
+ const t=touchRun.get(e.pointerId)
+ if(!t){flow.style.cursor=flowHit(e)>=0?'pointer':'grab';return}
+ let x=e.clientX,y=e.clientY,dx=x-t.x,dy=y-t.y
+ const d=touchRun.size===2?separation():0
+ t.x=x;t.y=y
+ if(Math.hypot(x-lastPointer[0],y-lastPointer[1])>4)wasDragged=true
+ if(!wasDragged)return
+ cancelFly()
+ if(d||dragRun){
+  if(d)runZoom(separation()/d)
+  runView.dx=clamp(runView.dx+dx/flow.clientWidth/(d?2:1),-1.5,1.5)
+  runView.dy=clamp(runView.dy+dy/flow.clientHeight/(d?2:1),-1.5,1.5)
+ }else{runView.yaw-=dx*.008;runView.pitch=clamp(runView.pitch+dy*.008,-1.3,1.3)}
+ frameDirty=true
+}
+flow.onpointerup=e=>{
+ if(!wasDragged&&!dragRun){
+  const i=flowHit(e)
+  if(i>=0){if(i===stepIndex)showForStep();else jumpTo(i)}
+ }
+ touchRun.delete(e.pointerId);flow.style.cursor='grab'
+}
+flow.onpointercancel=e=>touchRun.delete(e.pointerId)
+new ResizeObserver(()=>{frameDirty=true}).observe(diagram)
+const matrix=new T.Matrix4()
+function motion(){
+ const {spin,routes,jet,radial}=rig
+ for(let [o,axis,speed] of spin){
+  if(o.userData.rest===undefined)o.userData.rest=o.rotation[axis]
+  o.rotation[axis]=o.userData.rest+tick*speed
+ }
+ for(let {particles,n,sample,length,a,b,index,opts} of routes){
+  const active=index===stepIndex||index===stepIndex-1
+  a.opacity=opts.water?.39:active?.98:.56
+  b.opacity=opts.water?.09:active?.39:.118
+  for(let j=0;j<n;j++){
+   const t=(j/n+tick*(opts.water?.62:1.09)/length)%1
+   particles.setMatrixAt(j,sample[clamp(Math.floor(t*sample.length),0,sample.length-1)])
+  }
+  particles.instanceMatrix.needsUpdate=true
+ }
+ for(let i=0;i<jet.length;i++){
+  let {x,y,z,r}=jet[i]
+  for(let j=0;j<9;j++){
+   let u=(tick*1.44+j/9)%1,a=j*2.239+u*.89+tick*1.06
+   let rad=r*(.12+u*.91)
+   matrix.makeTranslation(x+rad*Math.cos(a),y+rad*Math.sin(a),z+.071*(1-u))
+   radial.setMatrixAt(i*9+j,matrix)
+  }
+ }
+ radial.instanceMatrix.needsUpdate=true
+ const unit=lesson[stepIndex][4],anchor=rig.anchored[stepIndex]
+ const ring=rig.halo
+ ring.visible=unit!=='out' && +$('#opacity').value>57
+ ring.material.opacity=.56+.21*Math.sin(tick*4)
+ ring.position.copy(anchor);ring.rotation.y=0
+ if(unit==='rotor'){
+  let j=rig.jet[(stepIndex-1)/2]
+  ring.position.set(j.x,j.y,1.169);ring.scale.setScalar(j.r*1.32)
+ }else if(unit==='filter'){
+  ring.position.y=3.34;ring.position.z=.396;ring.scale.set(.608,.483,1)
+ }else if(unit==='cool'){
+  ring.position.z+=.107;ring.scale.set(isScrew?1.147:.843,isScrew?.419:.325,1)
+ }else if(unit==='screw'){
+  ring.position.y=2.33;ring.position.z=1.223;ring.scale.set(.988,.696,1)
+ }
+}
+function drawProcess(){
+ let w=diagram.clientWidth,h=diagram.clientHeight
+ if(!w||!h||!shown)return
+ const slim=w<710,tiny=innerHeight<521&&innerWidth>=620
+ const head=tiny?50:slim?78:55,foot=slim?50:57
+ const hh=Math.max(130,h-head-foot)
+ const ratio=Math.min(devicePixelRatio,slim?1.85:1.65)
+ if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
+ if(back.width!==Math.floor(w*ratio)||back.height!==Math.floor(h*ratio))renderer.setSize(w,h,false)
+ const px=Math.min(devicePixelRatio,2)
+ if(flow.width!==Math.round(w*px)||flow.height!==Math.round(h*px)){flow.width=Math.round(w*px);flow.height=Math.round(h*px)}
+ const {s,anchored,external,cabinet}=rig
+ const {yaw:a,pitch:b,target,zoom,dx,dy}=runView
+ const unit=zoom*Math.min(w/(slim?10.82:11.28),hh/5.8)
+ const cam=demoCam
+ cam.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(40).add(target)
+ cam.lookAt(target);cam.left=(-.5-dx)*w/unit;cam.right=cam.left+w/unit;cam.top=(head+hh*.5+dy*h)/unit;cam.bottom=cam.top-h/unit
+ cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ cabinet.visible=wide||zoom<.815
+ motion();renderer.render(s,cam)
+ pen.setTransform(px,0,0,px,0,0);pen.clearRect(0,0,w,h)
+ hits=[]
+ $('#rail').children[stepIndex].querySelector('b').style.width=(progress*100)+'%'
+ const project=p=>{const v=p.clone().project(cam);return [(v.x+1)*w*.5,(1-v.y)*h*.5]}
+ const selected=stepIndex
+ 
+ const visible=(x,y)=>x>4&&x<w-4&&y>head-10&&y<h-foot+12
+ if(!namesOn || +$("#opacity").value<30)return
+ let entries=[]
+ for(let i of [selected,...lesson.map((_,i)=>i).filter(j=>j!==selected)]){
+  let pos=anchored[i],tag=rig.tags[i],[u,v]=project(pos)
+  if(!visible(u,v)||((following||zoom>1.57)&&i!==selected))continue
+  let active=i===selected,label=tag.label
+  const small=(slim||unit<72)&&!active
+  pen.font='600 '+(slim?12:14)+'px '+font
+  const bw=small?24:pen.measureText(label).width+(slim?37:44)
+  const bh=small?24:slim?26:30
+  let [ax,ay]=project(pos.clone().add(V(tag.offset[0],tag.offset[1],0)))
+  if(slim){
+   ay=v-Math.sign(tag.offset[1])*Math.max(50,Math.abs(v-ay))
+   if(zoom<1.25 && Math.abs(a+.274)<.2 && Math.abs(b-.154)<.19){
+    const roof=project(V(0,4.055,0))[1],base=project(V(0,0,0))[1]
+    if(tag.offset[1]>0)ay=roof-32
+    else ay=base+34
+    if(i===0){ax-=28;ay=roof-61}
+    if(i===lesson.length-1)ay=roof-10
+   }
+  }
+  if(slim&&!i&&zoom>1.25)ay-=20
+  if(!slim&&i===0)ax-=unit*.61
+  if(!slim&&tag.offset[1]<0)ay+=unit*.296
+  if(!slim&&tag.offset[1]>0&&i>0&&i!==lesson.length-1)ay-=unit*.275
+  if(!slim&&i===lesson.length-1)ax-=unit*.125
+  if(following){ay=tag.offset[1]<0?h-foot-23:head+22;ax=w*.5}
+  ax=clamp(ax,bw/2+6,w-bw/2-6)
+  ay=clamp(ay,head+bh/2,h-foot-bh/2)
+  for(let j=0;j<6&&entries.some(p=>Math.abs(p.ax-ax)<(bw+p.bw)/2+3&&Math.abs(p.ay-ay)<bh+4);j++){
+   ay=ay<h*.5?ay+bh+4:ay-bh-4
+  }
+  if(entries.some(p=>Math.abs(p.ax-ax)<(bw+p.bw)/2&&Math.abs(p.ay-ay)<bh))continue
+  hits[i]={x:ax,y:ay,r:bw/2+3,h:bh/2+4}
+  entries.push({ax,ay,bw,bh,u,v,label,active,small,i})
+ }
+ for(let {u,v,ax,ay,active} of entries){
+  pen.beginPath();pen.moveTo(u,v);pen.lineTo(ax,ay)
+  pen.strokeStyle=active?'#ffcc56':'#abcedeaf';pen.lineWidth=active?1.8:1;pen.stroke()
+  pen.beginPath();pen.arc(u,v,active?4:2.4,0,tau);pen.fillStyle=active?'#ffcb43':'#dcf6ff';pen.fill()
+  if(active){pen.beginPath();pen.arc(u,v,7+3*Math.sin(tick*4)**2,0,tau);pen.stroke()}
+ }
+ for(let {ax,ay,bw,bh,active,label,small,i} of entries.reverse()){
+  pen.fillStyle=active?'#ffc34d':'#0a273cf5';pen.strokeStyle=active?'#ffe6b1':'#6c9bb9';pen.lineWidth=1
+  pen.beginPath();pen.roundRect(ax-bw/2,ay-bh/2,bw,bh,small?12:6);pen.fill();pen.stroke()
+  pen.fillStyle=active?'#132534':'#c4eafe';pen.textAlign='center';pen.textBaseline='middle'
+  pen.font='600 '+(slim?12:14)+'px '+font
+  pen.fillText(small?i+1:String(i+1).padStart(2,'0')+'  '+label,ax,ay+.5)
+ }
+}
+function openRequestedView(){
+ const mode=location.hash.slice(1)||new URLSearchParams(location.search).get('view')
+ if(mode!=='run'&&mode!=='zr')return
+ if(picked)select(null)
+ $('#type').value=mode==='zr'?'zr':'zh'
+ isScrew=mode==='zr';variant()
+ $('#jump').options[9].textContent=$('#whole').options[10].textContent='10  '+stage.userData.name
+ startLesson()
+}
+
+window.addEventListener('hashchange',openRequestedView)
+openRequestedView()
+window.viewerStarted=true
 
 </script></body></html>
