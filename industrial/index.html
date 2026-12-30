@@ -215,11 +215,16 @@ button:focus-visible,select:focus-visible{outline:3px solid #f7a922;outline-offs
 #rxTools button,#rxFoot button{background:#0d263cf5}
 #legendRun,#rxFoot label,#rxNote{text-shadow:0 1px 4px #00121e,0 0 8px #00121e}
 @media(max-width:760px){#diagram:after{background:linear-gradient(#0a2439ed 0%,#0a2439bd 11%,transparent 23%,transparent 80%,#0a2439ed 100%)}}
+@media(min-width:761px) and (max-width:1100px){.modes button{padding:8px 9px;font-size:14px}.kind span{display:none}}
+@media(max-width:380px){.modes{gap:1px}.modes button{font-size:13px;padding:8px 2px}}
+@media(max-height:520px) and (min-width:620px){.modes button{padding:7px 4px;font-size:12px}.kind select{max-width:105px}.brand{font-size:14px}}
+.dry #diagram{background:radial-gradient(ellipse at center,#234861,#0c263a)}
+.dry #follow{border-color:#62d8c7}
 </style></head>
 <body><main>
 <header>
 <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#ffbe39" stroke-width="4"><path d="M4 9H25L11 31H35 M4 20H12 M27 20H36 M30 9H36 M4 31H7"/></svg><div>无油空压机<span>INDUSTRIAL AIR · 3D</span></div></div>
-<div class="modes"><button id="outer" class="on">整机外观</button><button id="inner">爆炸拆解</button><button id="how">工作原理</button></div>
+<div class="modes"><button id="outer" class="on">整机外观</button><button id="inner">爆炸拆解</button><button id="how">工作原理</button><button id="desiccant">干燥剂</button></div>
 <div class="kind"><span>原理示例</span><select id="type" aria-label="选择原理示例"><option value="zh">ZH · 三级离心</option><option value="zr">ZR · 两级螺杆</option></select></div>
 </header>
 <div id="view"><canvas id="front" aria-label="三维机组，可点选部件"></canvas>
@@ -256,8 +261,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #f7a922;outline-offs
 </style>
 <div id="alternate" hidden><h2>无油空压机 · 运行演示</h2>
 <p>当前浏览器无法显示三维交互，已切换到视频。</p>
-<video controls playsinline muted loop preload="none" aria-label="离心式和螺杆式空压机透视动画"></video>
-<p>蓝色表示进气或冷却后的空气，橙色表示压缩热气，绿色表示冷却水。</p>
+<video controls playsinline muted loop preload="none" aria-label="空压机与双塔吸附干燥机透视动画"></video>
+<p>蓝色表示进气或冷却后的空气，橙色表示压缩热气，绿色表示冷却水。干燥演示中，颗粒变蓝代表吸附水分增加。</p>
 <a href="air-demo.mp4">打开演示视频</a>
 </div>
 <script>
@@ -1336,7 +1341,7 @@ function mechanicalDemo(zr){
  const k=lesson.length-1
  const pipeCoords=arr=>arr.map(([x,y,z])=>[x-4.655,y,z+.605])
  trace(pipeCoords([[1.428,1.294,.348],[1.075,1.294,.348],[.895,1.39,.329],[.843,1.65,.295],[.843,2.37,.106],[.79,2.619,.033],[.586,2.714,0],[.31,2.714,0],[.081,2.653,0],[0,2.43,0],[0,1.262,0],[0,.891,0],[-.1,.768,0],[-.27,.763,0],[-.704,.763,0],[-.907,.829,0],[-.973,1.128,0],[-.973,3.044,0],[-1.029,3.35,0],[-1.263,3.422,0],[-1.61,3.422,0],[-1.959,3.422,0]]),cyan,k,.081)
- target(k,[-5.62,3.14,.605],'管网供气',[.046,.89],out,1.2)
+ target(k,[-5.62,3.14,.605],'送往干燥机',[.046,.89],out,1.2)
  // 冷却水在后排独立管路分配与回流
  for(let j of [-1,1]){
   let v=-3.859+j*.176,z=-.986+j*.429,yy=j===-1?.99:.649
@@ -1351,25 +1356,233 @@ function mechanicalDemo(zr){
  const spot=flat(0xffc05e,.84)
  let halo=mesh(fx,new T.TorusGeometry(1,.018,6,64),spot,[0,0,0]);halo.renderOrder=7
  packRigid(staticSet);packRigid(plumbing);packRigid(coolant);packRigid(cabinet)
- return {s,anchored,tags,spin,routes,jet,radial,halo,mats,cover,ctrl,external,cabinet}
+ const compressor=new T.Group();for(const m of [...s.children])if(!m.isLight)compressor.add(m);s.add(compressor)
+ return {compressor,dryer:addDryer(s),s,anchored,tags,spin,routes,jet,radial,halo,mats,cover,ctrl,external,cabinet}
+}
+
+// 无热双塔吸附式干燥机。局部 +X 端承接机组出气管。
+const dryerX=-9.78
+const dryLesson=[
+ ['前置过滤','分离液滴','以无热双塔为例。冷却后仍有水蒸气。前置过滤器先拦截液滴和杂质，气流再从吸附塔底部进入。'],
+ ['干燥剂','活性氧化铝','空气向上穿过多孔颗粒，水分子被吸附在孔隙表面。米白变蓝表示吸水增多，颜色和粒径仅作示意。'],
+ ['反吹再生','带走水分','另一塔先降压。一小股干空气经节流后从塔顶向下吹扫，带走干燥剂释放的水分，经底部消声器排出。'],
+ ['交替供气','干气送出','再生塔重新升压后接替吸附，两塔轮流工作。大部分干空气经除尘过滤器送入管网。切换过程已简化。']
+]
+function addDryer(s){
+ const root=group(s,[dryerX,0,.605]),body=group(root),glass=group(root),beds=[],routes=[],lamps=[]
+ const wet=0x39bfff,dry=0x4af3c1,bleed=0xd5a0ff
+ const casing=flat(0x90d7fa,.12),pipe=flat(0x6b9db9,.33),rimMat=metal(0x226087,.42,.28)
+ const edgeMat=flat(0xbae3ff,.52)
+ const toWorld=(x,y,z=0)=>V(x+dryerX,y,z+.605)
+ const positions=[1,-1]
+ const shell=(x,y,r,h)=>{
+  cyl(glass,casing,[x,y,0],r,h,'y',48).renderOrder=1
+  for(let j of [-1,1]){
+   const yy=y+j*h/2
+   cyl(body,rimMat,[x,yy,0],r+.053,.102)
+   tor(body,alu,[x,yy-j*.056,0],r+.017,.019)
+   sphere(body,rimMat,[x,yy+j*.044,0],r,.31*r,r)
+   cyl(body,steel,[x,yy+j*.12,0],r*.32,.22)
+   for(let k=0;k<12;k++){
+    const a=k*tau/12
+    cyl(body,bright,[x+(r+.022)*Math.cos(a),yy+j*.067,(r+.022)*Math.sin(a)],.026,.04,'y',6)
+   }
+   cyl(glass,edgeMat,[x+j*r,y,0],.009,h,'y',6)
+  }
+ }
+ box(body,dark,[0,.06,0],5.25,.12,1.44)
+ for(let z of [-.702,.702])box(body,steel,[0,.124,z],5.25,.04,.04)
+ // 两个固定床的颗粒共享网格。每层按错位六角排列，单独更新吸湿色。
+ const beadGeo=new T.SphereGeometry(.059,10,7)
+ const beadMat=metal(0xffffff,.018,.58)
+ for(const [i,x] of positions.entries()){
+  shell(x,2.13,.554,2.42)
+  let coords=[]
+  for(let j=0;j<21;j++)for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){
+   let xx=(a+(b&1)*.5+(j&1)*.5)*.12,zz=(b+(j&1)/3)*.104
+   if(xx*xx+zz*zz>.482**2)continue
+   if(xx*xx+zz*zz<.35**2&&j>1&&j<19)continue
+   coords.push([x+xx,1.105+j*.102,zz])
+  }
+  const beads=new T.InstancedMesh(beadGeo,beadMat,coords.length)
+  coords.forEach((p,k)=>beads.setMatrixAt(k,new T.Matrix4().makeTranslation(...p)))
+  root.add(beads)
+  beds.push({beads,coords})
+  for(let j of [-1,1]){
+   cyl(body,steel,[x+j*.465,.537,0],.06,.82)
+   cyl(body,alu,[x+j*.465,.16,0],.122,.056)
+   cyl(body,iron,[x,2.13+j*1.066,0],.516,.038)
+  }
+  for(const y of [1.05,3.21])tor(body,bright,[x,y,0],.512,.022)
+  // 入口与排气切换阀
+  for(const [y,z] of [[.52,0],[.52,.57],[3.79,0]]){
+   box(body,iron,[x,y,z],.26,.21,.203)
+   let led=cyl(root,flat(wet),[x,y+.075,z+.107],.047,.02,'z',18)
+   lamps.push({led,i,purge:z>0})
+  }
+  const fx=x*2.228
+  shell(fx,2.61,.22,1.38)
+  cyl(body,white,[fx,2.61,0],.164,1.21)
+  for(let k=0;k<18;k++)cyl(body,alu,[fx+Math.cos(k*tau/18)*.164,2.61,Math.sin(k*tau/18)*.164],.013,1.185,'y',6)
+  cyl(body,brass,[fx,1.72,0],.079,.18)
+  cyl(body,black,[fx,1.62,0],.054,.055)
+  cyl(body,iron,[fx,3.418,0],.197,.18)
+  for(let j=0;j<8;j++)tor(body,alu,[x,.527,.86+j*.055],.097,.016,'z')
+  cyl(body,dark,[x,.527,1.04],.09,.577,'z')
+  cyl(body,brass,[x+.259,3.014,.611],.12,.086,'z')
+  cyl(body,white,[x+.259,3.014,.66],.095,.018,'z')
+  box(body,dark,[x+.259,3.044,.676],.015,.091,.009).rotation.z=-.67
+ }
+ // 固定管路和按当前塔角色切换的三维箭头。
+ const curve=points=>new T.CatmullRomCurve3(points.map(p=>V(...p)))
+ function tubing(points,r=.09){mesh(body,new T.TubeGeometry(curve(points),points.length*7,r,16),pipe,[0,0,0])}
+ function stream(points,color,role=-1,r=.038){
+  const c=curve(points),len=c.getLength(),g=group(root),n=Math.max(2,Math.round(len/.32))
+  let mat=flat(color,.88)
+  mesh(g,new T.TubeGeometry(c,points.length*9,r,10),mat,[0,0,0]).renderOrder=3
+  const arrows=new T.InstancedMesh(new T.ConeGeometry(r*1.97,r*3.7,10),flat(0xf5ffff),n)
+  arrows.frustumCulled=false;arrows.renderOrder=5;g.add(arrows)
+  const sample=[],d=new T.Object3D()
+  for(let j=0;j<Math.ceil(len*95);j++){
+   let t=j/Math.ceil(len*95)
+   d.position.copy(c.getPointAt(t));d.quaternion.setFromUnitVectors(azAxis,c.getTangentAt(t));d.updateMatrix()
+   sample.push(d.matrix.clone())
+  }
+  routes.push({g,arrows,n,len,sample,role})
+ }
+ const inlet=[[3.166,3.422,0],[2.63,3.422,0],[2.36,3.422,0],[2.228,3.31,.22],[2.228,2.57,.252],[2.228,2.29,.246],[2.08,2.16,.21],[1.88,2.12,0],[1.81,1.96,0],[1.81,.73,0],[1.75,.55,0],[1.53,.52,0],[0,.52,0]]
+ const outlet=[[0,3.79,0],[-1.81,3.79,0],[-2.09,3.76,0],[-2.223,3.59,0],[-2.228,3.35,.222],[-2.228,2.59,.252],[-2.228,2.35,.246],[-2.34,2.24,.19],[-2.55,2.235,0],[-3.04,2.235,0]]
+ // 歧管两端的支路由各自阀门控制。
+ inlet.splice(-1,1,[1.36,.52,0]);outlet[0]=[-1.38,3.79,0]
+ for(const [pts,col] of [[inlet,wet],[outlet,dry]]){tubing(pts);stream(pts,col)}
+ tubing([[-1,.52,0],[1.36,.52,0]])
+ tubing([[-1.38,3.79,0],[1,3.79,0]])
+ tubing([[-1,3.642,0],[-.96,3.665,.35],[-.75,3.667,.56],[0,3.667,.56],[.75,3.667,.56],[.96,3.665,.35],[1,3.642,0]],.052)
+ cyl(body,brass,[0,3.667,.56],.088,.21,'x')
+ for(const [i,x] of positions.entries()){
+  tubing([[x,.52,0],[x,.943,0]])
+  tubing([[x,.723,0],[x,.693,.35],[x,.525,.57],[x,.525,.84]],.066)
+  tubing([[x,3.41,0],[x,3.79,0]])
+  stream([[1.36,.52,0],[x+.166,.52,0],[x,.56,.06],[x,.756,.314],[x,.969,.64],[x,1.3,.643],[x,1.955,.643]],wet,i)
+  stream([[x,1.955,.643],[x,2.66,.643],[x,3.27,.643],[x,3.506,.38],[x,3.75,.09],[x-.139,3.79,0],[-1.38,3.79,0]],dry,i)
+  stream([[x,3.594,.238],[x*.786,3.667,.56],[0,3.667,.56],[-x*.786,3.667,.56],[-x,3.586,.48],[-x,3.321,.643],[-x,1.324,.643],[-x,.858,.643],[-x,.55,.687],[-x,.525,1.31],[-x,.525,1.72]],bleed,i,.032)
+ }
+ packRigid(body)
+ const beige=new T.Color(0xffe5af),loaded=new T.Color(0x2376cb),tone=new T.Color()
+ let last=-1
+ function animate(t){
+  const cycle=t/14,turn=Math.floor(cycle)%2,p=cycle%1
+  if(Math.floor(t*9)!==last){
+   last=Math.floor(t*9)
+   beds.forEach(({beads,coords},i)=>{
+    const front=(i===turn?p:1-p)*2.31+1.0
+    coords.forEach((q,j)=>beads.setColorAt(j,tone.copy(beige).lerp(loaded,clamp((front-q[1])/.268+.5,0,1))))
+    beads.instanceColor.needsUpdate=true
+   })
+   lamps.forEach(({led,i,purge})=>led.material.color.setHex((i===turn)!==purge?purge?bleed:dry:0x353f47))
+  }
+  for(const {g,arrows,n,len,sample,role} of routes){
+   g.visible=role<0||role===turn
+   if(!g.visible)continue
+   for(let j=0;j<n;j++)arrows.setMatrixAt(j,sample[Math.floor(((j/n+t*.87/len)%1)*sample.length)])
+   arrows.instanceMatrix.needsUpdate=true
+  }
+  return turn
+ }
+ return {root,glass,casing,edgeMat,beds,animate,toWorld}
+}
+let drying=false,dryOffset=0,dryTurn=0,dryClose=false
+const dryCam=()=>({yaw:-.10,pitch:.105,zoom:1,detail:1,target:V(dryerX,2.06,.65),dx:0,dy:0})
+const stationCam=()=>({yaw:-.21,pitch:.19,zoom:.526,target:V(-3.24,2.1,.27),dx:0,dy:0})
+function dryUI(on){
+ drying=on;dryClose=false;dryOffset=0;dryTurn=0
+ document.body.classList.toggle('dry',on)
+ $('#follow').textContent=on?'手动换塔':'跟随气流'
+ $('#inspect').textContent=on?'看颗粒':'看部件'
+ $('#rxNote').textContent=on?'无热双塔 · 后处理示意':'拖动旋转　·　流路与转速为教学示意'
+ $('#legendRun').innerHTML=(on?[['#39bfff','含湿空气'],['#4af3c1','干空气'],['#d5a0ff','再生排气']]:[['#1ac4ff','进气及冷却后'],['#ff7934','压缩热气'],['#22ddb0','冷却水']]).map(([c,l])=>'<span><i style="--color:'+c+'"></i>'+l+'</span>').join('')
+}
+function dryFocus(i=dryTurn){
+ cancelFly();dryClose=true;$('#inspect').textContent='看双塔'
+ const d=dryCam();d.target=rig.dryer.toWorld(i===0?1:-1,2.12,.28)
+ d.zoom=diagram.clientWidth<700?2.18:1.85;d.pitch=.045;d.yaw=i===0?-.32:.32
+ tweenView(d)
+}
+function dryTags(project,w,h,head,foot,slim){
+ const {toWorld}=rig.dryer
+ const xy=(x,y,z)=>project(toWorld(x,y,z))
+ const mid=(w/2),bh=slim?24:28
+ if(!namesOn)return
+ const tag=(i,x,y,z,label,fill,ink,offY)=>{
+  let [u,v]=xy(x,y,z)
+  if(u<0||u>w||v<head-15||v>h-foot+16)return
+  pen.font='600 '+(slim?12:14)+'px '+font
+  let bw=pen.measureText(label).width+(slim?16:22)
+  const ax=clamp(u,bw/2+4,w-bw/2-4),ay=clamp(v+offY,head+bh/2,h-foot-bh/2)
+  if(hits.some(m=>m&&Math.abs(ax-m.x)<m.r+bw/2&&Math.abs(ay-m.y)<bh+2))return
+  pen.beginPath();pen.strokeStyle=fill;pen.lineWidth=1.3;pen.moveTo(u,v);pen.lineTo(ax,ay);pen.stroke()
+  pen.beginPath();pen.arc(u,v,3,0,tau);pen.fillStyle=fill;pen.fill()
+  pen.beginPath();pen.roundRect(ax-bw/2,ay-bh/2,bw,bh,6);pen.fill()
+  pen.fillStyle=ink;pen.textAlign='center';pen.textBaseline='middle';pen.fillText(label,ax,ay+.5)
+  hits[i]={x:ax,y:ay,r:bw/2+2,h:bh/2+2}
+ }
+ if(wide||runView.zoom<.7){
+  tag(1,0,3.7,0,'双塔干燥机','#ffc452','#0d2435',-37)
+  tag(4,9.75,3.88,0,'空压机','#92d7ff','#0d2435',-37)
+  return
+ }
+ for(let i of [0,1]){
+  const active=i===dryTurn,x=i===0?1:-1
+  const compact=Math.abs(xy(1,3.32,.22)[0]-xy(-1,3.32,.22)[0])<(slim?104:130)
+  tag(i+1,x,3.32,.22,(i===0?'A':'B')+(compact?' ':' 塔 · ')+(active?(compact?'吸附':'吸附 ↑'):(compact?'再生':'再生 ↓')),active?'#60f0c8':'#d6b2ff','#0a2435',slim?-50:-64)
+ }
+ if(!dryClose){
+  tag(0,2.23,1.77,0,slim?'前置过滤':'前置过滤 · 进气','#8cdaff','#08263b',slim?43:57)
+  tag(3,-2.23,1.77,0,slim?'干气送出':'除尘过滤 · 供气','#85f4cf','#08263b',slim?43:57)
+ }
+ const y=h-foot-12
+ if(h-head-foot>180){
+  pen.font='600 '+(slim?11:13)+'px '+font
+  const txt='干燥剂   ● 低含水量     ● 高含水量'
+  const bw=pen.measureText(txt).width+28
+  pen.fillStyle='#0a2136ed';pen.beginPath();pen.roundRect(mid-bw/2,y-12,bw,24,12);pen.fill()
+  pen.textAlign='left';pen.textBaseline='middle'
+  let left=mid-bw/2+14
+  for(const [str,c] of [['干燥剂   ','#e1f2ff'],['● ','#ffe5af'],['低含水量     ','#e1f2ff'],['● ','#51a0ff'],['高含水量','#e1f2ff']]){
+   pen.fillStyle=c;pen.fillText(str,left,y);left+=pen.measureText(str).width
+  }
+ }
+}
+function pickTower(e){
+ const rect=flow.getBoundingClientRect()
+ const rc=new T.Raycaster()
+ rc.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},demoCam)
+ const beds=rig.dryer.beds.map(t=>t.beads)
+ const hit=rc.intersectObjects(beds,false)[0]
+ if(hit)chooseDry(beds.indexOf(hit.object)+1)
+}
+function chooseDry(i){
+ if(i===4){startLesson();return}
+ if(i===1||i===2){jumpTo(i-1===dryTurn?1:2);dryFocus(i-1)}
+ else{jumpTo(i);$('#restartView').click()}
 }
 
 function syncBar(){
  $('#outer').classList.toggle('on',!learning&&f<.5)
  $('#inner').classList.toggle('on',!learning&&f>=.5)
- $('#how').classList.toggle('on',learning)
+ $('#how').classList.toggle('on',learning&&!drying);$('#desiccant').classList.toggle('on',learning&&drying)
  $('#modeTitle').textContent=f<.5?'机组与站房配套':'内部结构示意'
  $('#sub').textContent=f<.5?'按照片重建外观 · 具体型号未核实':(isScrew?'ZR 两级螺杆':'ZH 三级离心')+'示例 · 功能分组，不代表实机布置'
 }
 function modelView(t){
- if(learning)unmountDemo(); learning=false;document.body.classList.remove('work');state={...home};hot=null;mark();resize();travel(t);syncBar()
+ if(learning)unmountDemo();dryUI(false); learning=false;document.body.classList.remove('work');state={...home};hot=null;mark();resize();travel(t);syncBar()
 }
 $('#outer').onclick=()=>modelView(0)
 $('#inner').onclick=()=>modelView(1)
 $('#type').onchange=()=>{
  isScrew=$('#type').value==='zr';variant();syncBar()
  $('#jump').options[9].textContent=$('#whole').options[10].textContent='10  '+stage.userData.name
- if(learning)startLesson();else update()
+ if(learning)startLesson(drying);else update()
 }
 resize()
 // 原理模式按气流方向逐段讲解。色彩和转速只表达趋势，不作为运行参数。
@@ -1394,7 +1607,7 @@ function buildLesson(){
  compress(3,'三级压缩','最后一级继续给气流加能，空气经扩压后达到更高压力。轴承和齿轮使用独立油路，工艺气流不经过油箱。')
  }
  cool(s?2:3,'后冷却',true)
- rows.push(['管网供气','压缩空气送出',4,'冷却、分离后的压缩空气从出气管送往下游，按用气要求再过滤或干燥。外部筒体的具体功能需核对铭牌。','out',s?2:3])
+ rows.push(['送往干燥机','仍有水蒸气',4,'出气管把压缩空气送往下游。接下来用双塔干燥机演示如何去除残留水蒸气。照片中的立式筒体用途未核实。','out',s?2:3])
  return rows
 }
 let spinMode=false,spinClock=0
@@ -1425,19 +1638,20 @@ function unmountDemo(){
  shown=false;cancelAnimationFrame(frameHandle);touchRun.clear();front.before(back)
  document.body.classList.remove('work')
 }
-function startLesson(){
+function startLesson(dry=false){
+ dryUI(dry===true)
  stop();hover(null);mark()
  learning=true;syncBar()
  lesson=buildLesson()
  if(!rigs.has(isScrew))rigs.set(isScrew,mechanicalDemo(isScrew))
- rig=rigs.get(isScrew);mountDemo()
+ rig=rigs.get(isScrew);if(drying)lesson=dryLesson;mountDemo()
  stepIndex=0;playing=!reduce.matches;progress=0;tick=0
  $('#rail').replaceChildren()
  lesson.forEach((row,i)=>{
   let btn=document.createElement('button');btn.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+row[0]+'<b></b>'
   btn.onclick=()=>jumpTo(i);$('#rail').append(btn)
  })
- runView=runCam();wide=false;following=false;flyCam=null
+ runView=drying?dryCam():runCam();wide=false;following=false;flyCam=null
  applyGlass();setStep();run()
 }
 function applyGlass(){
@@ -1445,6 +1659,9 @@ function applyGlass(){
  $('#opVal').textContent=v+'%'
  if(!rig)return
  rig.cover.visible=v!==100
+ rig.dryer.glass.visible=v!==100
+ rig.dryer.casing.opacity=(100-v)/100
+ rig.dryer.edgeMat.opacity=(100-v)/100*.65+.31
  for(let [m,base] of rig.mats){
   m.opacity=v>=92?base*(100-v)/8:base+(1-base)*((92-v)/92)**1.33
  }
@@ -1460,13 +1677,13 @@ function buttons(){
 function setStep(){
  const row=lesson[stepIndex]
  $('#lessonTitle').textContent=(stepIndex+1)+' / '+lesson.length+'　'+row[0]+'　·　'+row[1]
- $('#lessonText').textContent=row[3]
+ $('#lessonText').textContent=row[drying?2:3]
  $('#rail').querySelectorAll('button').forEach((el,i)=>{
   el.classList.toggle('on',stepIndex===i);el.setAttribute('aria-current',i===stepIndex?'step':'false')
   el.firstElementChild.nextElementSibling.style.width='0%'
  })
  buttons()
- if(following)framePart()
+ if(following&&!drying)framePart()
  frameDirty=true
 }
 function jumpTo(n){stepIndex=(n+lesson.length)%lesson.length;progress=0;setStep()}
@@ -1484,12 +1701,13 @@ function framePart(){
  dst.pitch=.22
  tweenView(dst)
 }
-function cancelFly(){following=false;flyCam=null;wide=false;buttons()}
+function cancelFly(){if(drying){dryClose=false;$('#inspect').textContent='看颗粒'}following=false;flyCam=null;wide=false;buttons()}
 function updateCam(now){
  if(!flyCam)return
  let {from,to,start,duration}=flyCam
  let f=smooth(clamp((now-start)/duration,0,1))
  runView={target:from.target.clone().lerp(to.target,f)}
+ runView.detail=mix(from.detail||0,to.detail||0,f)
  for(let p of ['yaw','pitch','zoom','dx','dy'])runView[p]=mix(from[p],to[p],f)
  if(f===1)flyCam=null
 }
@@ -1504,34 +1722,41 @@ function playFrame(now){
   lastStamp=now
   if(playing){
    tick+=dt*rate;progress+=dt*rate/6.6
-   if(progress>=1){stepIndex=(stepIndex+1)%lesson.length;progress=0;setStep()}
+   if(progress>=1){if(!drying&&stepIndex===lesson.length-1){startLesson(true);return}stepIndex=(stepIndex+1)%lesson.length;progress=0;setStep()}
   }
   updateCam(now);drawProcess();frameDirty=false
  }
  frameHandle=requestAnimationFrame(playFrame)
 }
 function showForStep(){
+ if(drying){
+  if(dryClose){$('#restartView').click();return}
+  jumpTo(1);dryFocus();return
+ }
  hadPlay=playing;playing=false;unmountDemo();resize()
  select(parts[lesson[stepIndex][2]-1])
 }
 function resumeLesson(){mountDemo();playing=hadPlay;buttons();run()}
-$('#how').onclick=startLesson
+$('#how').onclick=()=>startLesson();$('#desiccant').onclick=()=>{startLesson(true);tick=4.5;jumpTo(1)}
 $('#play').onclick=()=>{playing=!playing;lastStamp=performance.now();buttons();frameDirty=true}
 $('#prior').onclick=()=>jumpTo(stepIndex-1)
-$('#after').onclick=()=>jumpTo(stepIndex+1)
+$('#after').onclick=()=>!drying&&stepIndex===lesson.length-1?startLesson(true):jumpTo(stepIndex+1)
 $('#inspect').onclick=showForStep
 $('#names').onclick=()=>{namesOn=!namesOn;buttons();frameDirty=true}
 $('#pace').onclick=()=>{rate=rate===1?.5:rate===.5?2:1;$('#pace').textContent=rate+'× 速度'}
-$('#restartView').onclick=()=>{cancelFly();tweenView(runCam())}
+$('#restartView').onclick=()=>{cancelFly();tweenView(drying?dryCam():runCam())}
 $('#wideView').onclick=()=>{
- wide=!wide;following=false;buttons()
- let d=runCam()
- if(wide){d.target.x=.075;d.zoom=.763;d.pitch=.23;d.yaw=-.49}
- tweenView(d)
+ const expand=!wide;cancelFly();wide=expand;buttons()
+ tweenView(wide?stationCam():drying?dryCam():runCam())
 }
 $('#follow').onclick=()=>{
+ if(drying){
+  const period=(tick+dryOffset)/14;dryOffset=(Math.floor(period)+2-(period%1||.001))*14-tick;frameDirty=true
+  if(dryClose||wide)$('#restartView').click()
+  jumpTo(3);return
+ }
  following=!following;wide=false;buttons()
- if(following)framePart();else tweenView(runCam())
+ if(following&&!drying)framePart();else tweenView(runCam())
 }
 function runZoom(scale){
  cancelFly();runView.zoom=clamp(runView.zoom*scale,.52,4.8);frameDirty=true
@@ -1570,7 +1795,7 @@ flow.onpointermove=e=>{
 flow.onpointerup=e=>{
  if(!wasDragged&&!dragRun){
   const i=flowHit(e)
-  if(i>=0){if(i===stepIndex)showForStep();else jumpTo(i)}
+  if(drying||wide){if(!drying&&i===1)startLesson(true);else if(i>=0)chooseDry(i);else if(drying)pickTower(e)}else if(i>=0){if(i===stepIndex)showForStep();else jumpTo(i)}
  }
  touchRun.delete(e.pointerId);flow.style.cursor='grab'
 }
@@ -1603,6 +1828,9 @@ function motion(){
   }
  }
  radial.instanceMatrix.needsUpdate=true
+ rig.compressor.visible=!drying||wide||runView.zoom<.78;rig.dryer.root.visible=drying||wide||runView.zoom<.78||runView.target.x<-3.8
+ if(rig.dryer.root.visible)dryTurn=rig.dryer.animate(tick+dryOffset)
+ if(drying){rig.halo.visible=false;return}
  const unit=lesson[stepIndex][4],anchor=rig.anchored[stepIndex]
  const ring=rig.halo
  ring.visible=unit!=='out' && +$('#opacity').value>57
@@ -1632,7 +1860,7 @@ function drawProcess(){
  if(flow.width!==Math.round(w*px)||flow.height!==Math.round(h*px)){flow.width=Math.round(w*px);flow.height=Math.round(h*px)}
  const {s,anchored,external,cabinet}=rig
  const {yaw:a,pitch:b,target,zoom,dx,dy}=runView
- const unit=zoom*Math.min(w/(slim?10.82:11.28),hh/5.8)
+ const unit=zoom*mix(Math.min(w/(slim?10.82:11.28),hh/5.8),Math.min(w/6.55,hh/5.36),runView.detail||0)
  const cam=demoCam
  cam.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(40).add(target)
  cam.lookAt(target);cam.left=(-.5-dx)*w/unit;cam.right=cam.left+w/unit;cam.top=(head+hh*.5+dy*h)/unit;cam.bottom=cam.top-h/unit
@@ -1643,6 +1871,7 @@ function drawProcess(){
  hits=[]
  $('#rail').children[stepIndex].querySelector('b').style.width=(progress*100)+'%'
  const project=p=>{const v=p.clone().project(cam);return [(v.x+1)*w*.5,(1-v.y)*h*.5]}
+ if(drying||wide){dryTags(project,w,h,head,foot,slim);return}
  const selected=stepIndex
  
  const visible=(x,y)=>x>4&&x<w-4&&y>head-10&&y<h-foot+12
@@ -1698,12 +1927,12 @@ function drawProcess(){
 }
 function openRequestedView(){
  const mode=location.hash.slice(1)||new URLSearchParams(location.search).get('view')
- if(mode!=='run'&&mode!=='zr')return
+ if(!['run','zr','dry'].includes(mode))return
  if(picked)select(null)
  $('#type').value=mode==='zr'?'zr':'zh'
  isScrew=mode==='zr';variant()
  $('#jump').options[9].textContent=$('#whole').options[10].textContent='10  '+stage.userData.name
- startLesson()
+ startLesson(mode==='dry');if(drying){tick=4.5;jumpTo(1)}
 }
 
 window.addEventListener('hashchange',openRequestedView)
